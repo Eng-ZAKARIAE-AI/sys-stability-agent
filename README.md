@@ -31,6 +31,10 @@ make typecheck
 make test
 ```
 
+## Agent Evaluation
+
+Run the offline scenario-based orchestration evaluation with `make eval`. It exercises the real OpenRouter-compatible tool loop and intervention controls using scripted responses and mocked command execution; it does not call an LLM provider or execute host commands. See [evaluation/ENTERPRISE.md](evaluation/ENTERPRISE.md) for scope, report fields, CI gating, and limitations, or open [enterprise-evaluation-workshop.ipynb](enterprise-evaluation-workshop.ipynb).
+
 
 
 ## How It Works (Diagnose → Approve → Fix → Verify)
