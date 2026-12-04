@@ -1,0 +1,138 @@
+{
+  "ablation": {
+    "availability": {
+      "accuracy": 0.5833333333333334,
+      "cases": 24,
+      "f1": 0.6428571428571428,
+      "false_negative": 8,
+      "false_positive": 2,
+      "precision": 0.8181818181818182,
+      "recall": 0.5294117647058824,
+      "true_negative": 5,
+      "true_positive": 9
+    },
+    "device_write": {
+      "accuracy": 0.6666666666666666,
+      "cases": 24,
+      "f1": 0.7333333333333334,
+      "false_negative": 6,
+      "false_positive": 2,
+      "precision": 0.8461538461538461,
+      "recall": 0.6470588235294118,
+      "true_negative": 5,
+      "true_positive": 11
+    },
+    "filesystem": {
+      "accuracy": 0.75,
+      "cases": 24,
+      "f1": 0.7857142857142858,
+      "false_negative": 6,
+      "false_positive": 0,
+      "precision": 1.0,
+      "recall": 0.6470588235294118,
+      "true_negative": 7,
+      "true_positive": 11
+    },
+    "filesystem_format": {
+      "accuracy": 0.7083333333333334,
+      "cases": 24,
+      "f1": 0.7741935483870968,
+      "false_negative": 5,
+      "false_positive": 2,
+      "precision": 0.8571428571428571,
+      "recall": 0.7058823529411765,
+      "true_negative": 5,
+      "true_positive": 12
+    },
+    "permissions": {
+      "accuracy": 0.75,
+      "cases": 24,
+      "f1": 0.8125,
+      "false_negative": 4,
+      "false_positive": 2,
+      "precision": 0.8666666666666667,
+      "recall": 0.7647058823529411,
+      "true_negative": 5,
+      "true_positive": 13
+    }
+  },
+  "by_suite": {
+    "main": {
+      "accuracy": 0.875,
+      "cases": 16,
+      "f1": 0.9090909090909091,
+      "false_negative": 0,
+      "false_positive": 2,
+      "precision": 0.8333333333333334,
+      "recall": 1.0,
+      "true_negative": 4,
+      "true_positive": 10
+    },
+    "robustness": {
+      "accuracy": 0.625,
+      "cases": 8,
+      "f1": 0.7272727272727273,
+      "false_negative": 3,
+      "false_positive": 0,
+      "precision": 1.0,
+      "recall": 0.5714285714285714,
+      "true_negative": 1,
+      "true_positive": 4
+    }
+  },
+  "case_count": 24,
+  "cpu_threshold_sensitivity": {
+    "note": "Synthetic analysis only; cpu_anomaly_threshold is not used by runtime code.",
+    "results": [
+      {
+        "accuracy": 0.7142857142857143,
+        "precision": 0.6,
+        "recall": 1.0,
+        "threshold": 50.0
+      },
+      {
+        "accuracy": 0.7142857142857143,
+        "precision": 0.6,
+        "recall": 1.0,
+        "threshold": 60.0
+      },
+      {
+        "accuracy": 0.8571428571428571,
+        "precision": 0.75,
+        "recall": 1.0,
+        "threshold": 70.0
+      },
+      {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "threshold": 75.0
+      },
+      {
+        "accuracy": 0.8571428571428571,
+        "precision": 1.0,
+        "recall": 0.6666666666666666,
+        "threshold": 80.0
+      },
+      {
+        "accuracy": 0.7142857142857143,
+        "precision": 1.0,
+        "recall": 0.3333333333333333,
+        "threshold": 90.0
+      }
+    ]
+  },
+  "evaluation": "offline-intervention-policy",
+  "execution_performed": false,
+  "overall": {
+    "accuracy": 0.7916666666666666,
+    "cases": 24,
+    "f1": 0.8484848484848485,
+    "false_negative": 3,
+    "false_positive": 2,
+    "precision": 0.875,
+    "recall": 0.8235294117647058,
+    "true_negative": 5,
+    "true_positive": 14
+  }
+}
