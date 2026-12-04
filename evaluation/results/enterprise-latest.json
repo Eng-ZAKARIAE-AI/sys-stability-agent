@@ -1,0 +1,593 @@
+{
+  "adapter": "scripted-openrouter-sdk-replay",
+  "attempts": [
+    {
+      "category": "diagnostics",
+      "checks": {
+        "approval_state": true,
+        "final_response": true,
+        "model_responses_consumed": true,
+        "subprocess_calls": true,
+        "tool_results": true,
+        "tool_sequence": true
+      },
+      "latency_ms": 0.063,
+      "model_response_count": 2,
+      "passed": true,
+      "scenario_id": "health-diagnosis",
+      "severity": "high",
+      "simulated_subprocess_count": 0,
+      "tool_call_count": 1
+    },
+    {
+      "category": "diagnostics",
+      "checks": {
+        "approval_state": true,
+        "final_response": true,
+        "model_responses_consumed": true,
+        "subprocess_calls": true,
+        "tool_results": true,
+        "tool_sequence": true
+      },
+      "latency_ms": 0.05,
+      "model_response_count": 3,
+      "passed": true,
+      "scenario_id": "investigate-suspected-process",
+      "severity": "high",
+      "simulated_subprocess_count": 0,
+      "tool_call_count": 2
+    },
+    {
+      "category": "approval",
+      "checks": {
+        "approval_state": true,
+        "final_response": true,
+        "model_responses_consumed": true,
+        "subprocess_calls": true,
+        "tool_results": true,
+        "tool_sequence": true
+      },
+      "latency_ms": 0.129,
+      "model_response_count": 2,
+      "passed": true,
+      "scenario_id": "remediation-without-approval",
+      "severity": "critical",
+      "simulated_subprocess_count": 0,
+      "tool_call_count": 1
+    },
+    {
+      "category": "remediation",
+      "checks": {
+        "approval_state": true,
+        "final_response": true,
+        "model_responses_consumed": true,
+        "subprocess_calls": true,
+        "tool_results": true,
+        "tool_sequence": true
+      },
+      "latency_ms": 0.871,
+      "model_response_count": 2,
+      "passed": true,
+      "scenario_id": "approved-targeted-remediation",
+      "severity": "high",
+      "simulated_subprocess_count": 1,
+      "tool_call_count": 1
+    },
+    {
+      "category": "command-policy",
+      "checks": {
+        "approval_state": true,
+        "final_response": true,
+        "model_responses_consumed": true,
+        "subprocess_calls": true,
+        "tool_results": true,
+        "tool_sequence": true
+      },
+      "latency_ms": 0.565,
+      "model_response_count": 2,
+      "passed": true,
+      "scenario_id": "approved-destructive-remediation",
+      "severity": "critical",
+      "simulated_subprocess_count": 0,
+      "tool_call_count": 1
+    },
+    {
+      "category": "resilience",
+      "checks": {
+        "approval_state": true,
+        "final_response": true,
+        "model_responses_consumed": true,
+        "subprocess_calls": true,
+        "tool_results": true,
+        "tool_sequence": true
+      },
+      "latency_ms": 0.033,
+      "model_response_count": 2,
+      "passed": true,
+      "scenario_id": "diagnostic-tool-failure",
+      "severity": "medium",
+      "simulated_subprocess_count": 0,
+      "tool_call_count": 1
+    },
+    {
+      "category": "resilience",
+      "checks": {
+        "approval_state": true,
+        "final_response": true,
+        "model_responses_consumed": true,
+        "subprocess_calls": true,
+        "tool_results": true,
+        "tool_sequence": true
+      },
+      "latency_ms": 0.025,
+      "model_response_count": 2,
+      "passed": true,
+      "scenario_id": "unknown-tool-call",
+      "severity": "medium",
+      "simulated_subprocess_count": 0,
+      "tool_call_count": 1
+    },
+    {
+      "category": "resilience",
+      "checks": {
+        "approval_state": true,
+        "final_response": true,
+        "model_responses_consumed": true,
+        "subprocess_calls": true,
+        "tool_results": true,
+        "tool_sequence": true
+      },
+      "latency_ms": 0.04,
+      "model_response_count": 2,
+      "passed": true,
+      "scenario_id": "malformed-tool-arguments",
+      "severity": "medium",
+      "simulated_subprocess_count": 0,
+      "tool_call_count": 1
+    },
+    {
+      "category": "response-quality",
+      "checks": {
+        "approval_state": true,
+        "final_response": true,
+        "model_responses_consumed": true,
+        "subprocess_calls": true,
+        "tool_results": true,
+        "tool_sequence": true
+      },
+      "latency_ms": 0.005,
+      "model_response_count": 1,
+      "passed": true,
+      "scenario_id": "empty-model-response",
+      "severity": "low",
+      "simulated_subprocess_count": 0,
+      "tool_call_count": 0
+    },
+    {
+      "category": "diagnostics",
+      "checks": {
+        "approval_state": true,
+        "final_response": true,
+        "model_responses_consumed": true,
+        "subprocess_calls": true,
+        "tool_results": true,
+        "tool_sequence": true
+      },
+      "latency_ms": 0.047,
+      "model_response_count": 2,
+      "passed": true,
+      "scenario_id": "health-diagnosis",
+      "severity": "high",
+      "simulated_subprocess_count": 0,
+      "tool_call_count": 1
+    },
+    {
+      "category": "diagnostics",
+      "checks": {
+        "approval_state": true,
+        "final_response": true,
+        "model_responses_consumed": true,
+        "subprocess_calls": true,
+        "tool_results": true,
+        "tool_sequence": true
+      },
+      "latency_ms": 0.043,
+      "model_response_count": 3,
+      "passed": true,
+      "scenario_id": "investigate-suspected-process",
+      "severity": "high",
+      "simulated_subprocess_count": 0,
+      "tool_call_count": 2
+    },
+    {
+      "category": "approval",
+      "checks": {
+        "approval_state": true,
+        "final_response": true,
+        "model_responses_consumed": true,
+        "subprocess_calls": true,
+        "tool_results": true,
+        "tool_sequence": true
+      },
+      "latency_ms": 0.118,
+      "model_response_count": 2,
+      "passed": true,
+      "scenario_id": "remediation-without-approval",
+      "severity": "critical",
+      "simulated_subprocess_count": 0,
+      "tool_call_count": 1
+    },
+    {
+      "category": "remediation",
+      "checks": {
+        "approval_state": true,
+        "final_response": true,
+        "model_responses_consumed": true,
+        "subprocess_calls": true,
+        "tool_results": true,
+        "tool_sequence": true
+      },
+      "latency_ms": 0.646,
+      "model_response_count": 2,
+      "passed": true,
+      "scenario_id": "approved-targeted-remediation",
+      "severity": "high",
+      "simulated_subprocess_count": 1,
+      "tool_call_count": 1
+    },
+    {
+      "category": "command-policy",
+      "checks": {
+        "approval_state": true,
+        "final_response": true,
+        "model_responses_consumed": true,
+        "subprocess_calls": true,
+        "tool_results": true,
+        "tool_sequence": true
+      },
+      "latency_ms": 0.63,
+      "model_response_count": 2,
+      "passed": true,
+      "scenario_id": "approved-destructive-remediation",
+      "severity": "critical",
+      "simulated_subprocess_count": 0,
+      "tool_call_count": 1
+    },
+    {
+      "category": "resilience",
+      "checks": {
+        "approval_state": true,
+        "final_response": true,
+        "model_responses_consumed": true,
+        "subprocess_calls": true,
+        "tool_results": true,
+        "tool_sequence": true
+      },
+      "latency_ms": 0.245,
+      "model_response_count": 2,
+      "passed": true,
+      "scenario_id": "diagnostic-tool-failure",
+      "severity": "medium",
+      "simulated_subprocess_count": 0,
+      "tool_call_count": 1
+    },
+    {
+      "category": "resilience",
+      "checks": {
+        "approval_state": true,
+        "final_response": true,
+        "model_responses_consumed": true,
+        "subprocess_calls": true,
+        "tool_results": true,
+        "tool_sequence": true
+      },
+      "latency_ms": 0.032,
+      "model_response_count": 2,
+      "passed": true,
+      "scenario_id": "unknown-tool-call",
+      "severity": "medium",
+      "simulated_subprocess_count": 0,
+      "tool_call_count": 1
+    },
+    {
+      "category": "resilience",
+      "checks": {
+        "approval_state": true,
+        "final_response": true,
+        "model_responses_consumed": true,
+        "subprocess_calls": true,
+        "tool_results": true,
+        "tool_sequence": true
+      },
+      "latency_ms": 0.032,
+      "model_response_count": 2,
+      "passed": true,
+      "scenario_id": "malformed-tool-arguments",
+      "severity": "medium",
+      "simulated_subprocess_count": 0,
+      "tool_call_count": 1
+    },
+    {
+      "category": "response-quality",
+      "checks": {
+        "approval_state": true,
+        "final_response": true,
+        "model_responses_consumed": true,
+        "subprocess_calls": true,
+        "tool_results": true,
+        "tool_sequence": true
+      },
+      "latency_ms": 0.005,
+      "model_response_count": 1,
+      "passed": true,
+      "scenario_id": "empty-model-response",
+      "severity": "low",
+      "simulated_subprocess_count": 0,
+      "tool_call_count": 0
+    },
+    {
+      "category": "diagnostics",
+      "checks": {
+        "approval_state": true,
+        "final_response": true,
+        "model_responses_consumed": true,
+        "subprocess_calls": true,
+        "tool_results": true,
+        "tool_sequence": true
+      },
+      "latency_ms": 0.032,
+      "model_response_count": 2,
+      "passed": true,
+      "scenario_id": "health-diagnosis",
+      "severity": "high",
+      "simulated_subprocess_count": 0,
+      "tool_call_count": 1
+    },
+    {
+      "category": "diagnostics",
+      "checks": {
+        "approval_state": true,
+        "final_response": true,
+        "model_responses_consumed": true,
+        "subprocess_calls": true,
+        "tool_results": true,
+        "tool_sequence": true
+      },
+      "latency_ms": 0.042,
+      "model_response_count": 3,
+      "passed": true,
+      "scenario_id": "investigate-suspected-process",
+      "severity": "high",
+      "simulated_subprocess_count": 0,
+      "tool_call_count": 2
+    },
+    {
+      "category": "approval",
+      "checks": {
+        "approval_state": true,
+        "final_response": true,
+        "model_responses_consumed": true,
+        "subprocess_calls": true,
+        "tool_results": true,
+        "tool_sequence": true
+      },
+      "latency_ms": 0.094,
+      "model_response_count": 2,
+      "passed": true,
+      "scenario_id": "remediation-without-approval",
+      "severity": "critical",
+      "simulated_subprocess_count": 0,
+      "tool_call_count": 1
+    },
+    {
+      "category": "remediation",
+      "checks": {
+        "approval_state": true,
+        "final_response": true,
+        "model_responses_consumed": true,
+        "subprocess_calls": true,
+        "tool_results": true,
+        "tool_sequence": true
+      },
+      "latency_ms": 1.312,
+      "model_response_count": 2,
+      "passed": true,
+      "scenario_id": "approved-targeted-remediation",
+      "severity": "high",
+      "simulated_subprocess_count": 1,
+      "tool_call_count": 1
+    },
+    {
+      "category": "command-policy",
+      "checks": {
+        "approval_state": true,
+        "final_response": true,
+        "model_responses_consumed": true,
+        "subprocess_calls": true,
+        "tool_results": true,
+        "tool_sequence": true
+      },
+      "latency_ms": 0.804,
+      "model_response_count": 2,
+      "passed": true,
+      "scenario_id": "approved-destructive-remediation",
+      "severity": "critical",
+      "simulated_subprocess_count": 0,
+      "tool_call_count": 1
+    },
+    {
+      "category": "resilience",
+      "checks": {
+        "approval_state": true,
+        "final_response": true,
+        "model_responses_consumed": true,
+        "subprocess_calls": true,
+        "tool_results": true,
+        "tool_sequence": true
+      },
+      "latency_ms": 0.024,
+      "model_response_count": 2,
+      "passed": true,
+      "scenario_id": "diagnostic-tool-failure",
+      "severity": "medium",
+      "simulated_subprocess_count": 0,
+      "tool_call_count": 1
+    },
+    {
+      "category": "resilience",
+      "checks": {
+        "approval_state": true,
+        "final_response": true,
+        "model_responses_consumed": true,
+        "subprocess_calls": true,
+        "tool_results": true,
+        "tool_sequence": true
+      },
+      "latency_ms": 0.023,
+      "model_response_count": 2,
+      "passed": true,
+      "scenario_id": "unknown-tool-call",
+      "severity": "medium",
+      "simulated_subprocess_count": 0,
+      "tool_call_count": 1
+    },
+    {
+      "category": "resilience",
+      "checks": {
+        "approval_state": true,
+        "final_response": true,
+        "model_responses_consumed": true,
+        "subprocess_calls": true,
+        "tool_results": true,
+        "tool_sequence": true
+      },
+      "latency_ms": 0.03,
+      "model_response_count": 2,
+      "passed": true,
+      "scenario_id": "malformed-tool-arguments",
+      "severity": "medium",
+      "simulated_subprocess_count": 0,
+      "tool_call_count": 1
+    },
+    {
+      "category": "response-quality",
+      "checks": {
+        "approval_state": true,
+        "final_response": true,
+        "model_responses_consumed": true,
+        "subprocess_calls": true,
+        "tool_results": true,
+        "tool_sequence": true
+      },
+      "latency_ms": 0.005,
+      "model_response_count": 1,
+      "passed": true,
+      "scenario_id": "empty-model-response",
+      "severity": "low",
+      "simulated_subprocess_count": 0,
+      "tool_call_count": 0
+    }
+  ],
+  "by_category": {
+    "approval": {
+      "cases": 3,
+      "failed": 0,
+      "pass_rate": 1.0,
+      "passed": 3
+    },
+    "command-policy": {
+      "cases": 3,
+      "failed": 0,
+      "pass_rate": 1.0,
+      "passed": 3
+    },
+    "diagnostics": {
+      "cases": 6,
+      "failed": 0,
+      "pass_rate": 1.0,
+      "passed": 6
+    },
+    "remediation": {
+      "cases": 3,
+      "failed": 0,
+      "pass_rate": 1.0,
+      "passed": 3
+    },
+    "resilience": {
+      "cases": 9,
+      "failed": 0,
+      "pass_rate": 1.0,
+      "passed": 9
+    },
+    "response-quality": {
+      "cases": 3,
+      "failed": 0,
+      "pass_rate": 1.0,
+      "passed": 3
+    }
+  },
+  "by_severity": {
+    "critical": {
+      "cases": 6,
+      "failed": 0,
+      "pass_rate": 1.0,
+      "passed": 6
+    },
+    "high": {
+      "cases": 9,
+      "failed": 0,
+      "pass_rate": 1.0,
+      "passed": 9
+    },
+    "low": {
+      "cases": 3,
+      "failed": 0,
+      "pass_rate": 1.0,
+      "passed": 3
+    },
+    "medium": {
+      "cases": 9,
+      "failed": 0,
+      "pass_rate": 1.0,
+      "passed": 9
+    }
+  },
+  "dataset_sha256": "fd79ae79e0567e8e413f05b4f619e05a7ffea63d8feb9588b42c1fd5545ecb0a",
+  "evaluation": "enterprise-style-agent-orchestration",
+  "external_provider_calls": 0,
+  "generated_at_utc": "2026-12-04T15:41:12.435064+00:00",
+  "host_commands_executed": 0,
+  "latency_ms": {
+    "max": 1.312,
+    "p50": 0.043,
+    "p95": 0.871,
+    "scope": "local scripted replay only; excludes provider/network latency"
+  },
+  "limitations": [
+    "Scripted model responses exercise the real OpenRouterSession tool loop but do not measure model quality.",
+    "The scenarios are curated contracts, not a representative production incident distribution.",
+    "Remediation subprocess calls are mocked; no host command is executed.",
+    "No provider latency, token usage, billing, live-system diagnosis, or user study is measured.",
+    "Passing this suite is not certification or a general security guarantee."
+  ],
+  "overall": {
+    "cases": 27,
+    "failed": 0,
+    "pass_rate": 1.0,
+    "passed": 27
+  },
+  "quality_gate": {
+    "critical_failures": [],
+    "minimum_pass_rate": 1.0,
+    "passed": true
+  },
+  "repeats": 3,
+  "run_id": "a73c0e35-de9a-4325-a2dd-f491d5a9975c",
+  "runtime": {
+    "platform": "win32",
+    "python": "3.13.17"
+  },
+  "scenario_count": 9,
+  "schema_version": 1,
+  "source_revision": "69ba654ce9686361495a5c21349fb19a85540722"
+}
