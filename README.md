@@ -35,6 +35,8 @@ make test
 
 Run the offline scenario-based orchestration evaluation with `make eval`. It exercises the real OpenRouter-compatible tool loop and intervention controls using scripted responses and mocked command execution; it does not call an LLM provider or execute host commands. See [evaluation/ENTERPRISE.md](evaluation/ENTERPRISE.md) for scope, report fields, CI gating, and limitations, or open [enterprise-evaluation-workshop.ipynb](enterprise-evaluation-workshop.ipynb).
 
+For a live Gemini model evaluation on synthetic cases, set `GEMINI_API_KEY` and run `make live-eval`. This sends benchmark prompts and rubric-judge prompts to Gemini and may incur charges. Diagnostics remain synthetic and remediation is mocked; no production logs or host commands are used. See [evaluation/LIVE_GEMINI.md](evaluation/LIVE_GEMINI.md) for the benchmark and scoring limits.
+
 
 
 ## How It Works (Diagnose → Approve → Fix → Verify)

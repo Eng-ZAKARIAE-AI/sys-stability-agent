@@ -1,7 +1,7 @@
 VENV := .venv
 BIN := $(VENV)/bin
 
-.PHONY: setup run lint typecheck test eval clean
+.PHONY: setup run lint typecheck test eval live-eval clean
 
 setup:
 	python3 -m venv $(VENV)
@@ -24,6 +24,9 @@ test:
 
 eval:
 	$(BIN)/python -m evaluation.enterprise.runner --repeats 3
+
+live-eval:
+	$(BIN)/python -m evaluation.live_gemini
 
 clean:
 	rm -rf build dist .pytest_cache .ruff_cache .mypy_cache
