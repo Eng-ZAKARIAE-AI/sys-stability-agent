@@ -5,6 +5,7 @@ from sys_agent.core.llm import create_agent_session
 from sys_agent.core.policy import InterventionState
 from sys_agent.core.telemetry import get_logger
 from sys_agent.prompts.system_prompt import SYSTEM_INSTRUCTION
+from sys_agent.tools.desktop_files import create_desktop_text_file
 from sys_agent.tools.diagnostics import check_system_metrics, inspect_process_or_logs
 from sys_agent.tools.intervention import build_intervention_tool
 from sys_agent.tools.screenshot import take_screenshot
@@ -44,7 +45,13 @@ def main() -> None:
     chat = create_agent_session(
         provider=settings.llm_provider,
         system_instruction=SYSTEM_INSTRUCTION,
-        tools=[check_system_metrics, inspect_process_or_logs, execute_intervention, take_screenshot],
+        tools=[
+            check_system_metrics,
+            inspect_process_or_logs,
+            create_desktop_text_file,
+            execute_intervention,
+            take_screenshot,
+        ],
         openrouter_api_key=settings.openrouter_api_key,
         openrouter_model=settings.openrouter_model,
         gemini_api_key=settings.gemini_api_key,

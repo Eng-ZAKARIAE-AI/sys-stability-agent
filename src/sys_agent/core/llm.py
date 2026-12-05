@@ -10,7 +10,7 @@ OPENROUTER_BASE_URL = "https://openrouter.ai/api/v1"
 
 
 def _tool_schemas() -> list[dict[str, Any]]:
-    """OpenAI/OpenRouter-compatible function schemas matching diagnostics, intervention & screenshot tools."""
+    """OpenAI/OpenRouter-compatible function schemas matching the registered agent tools."""
     return [
         {
             "type": "function",
@@ -32,6 +32,27 @@ def _tool_schemas() -> list[dict[str, Any]]:
                         "service_name": {"type": "string", "description": "Systemd unit name (e.g. nginx.service)."},
                     },
                     "required": [],
+                },
+            },
+        },
+        {
+            "type": "function",
+            "function": {
+                "name": "create_desktop_text_file",
+                "description": (
+                    "Create a Markdown or text file under the user's Desktop. "
+                    "The relative path may include subfolders, which are created automatically."
+                ),
+                "parameters": {
+                    "type": "object",
+                    "properties": {
+                        "relative_path": {
+                            "type": "string",
+                            "description": "Relative .md or .txt path under Desktop (e.g. test/text1.md).",
+                        },
+                        "content": {"type": "string", "description": "Exact text to write to the file."},
+                    },
+                    "required": ["relative_path", "content"],
                 },
             },
         },

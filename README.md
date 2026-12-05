@@ -45,3 +45,6 @@ For a live Gemini model evaluation on synthetic cases, set `GEMINI_API_KEY` and 
 2. **Approve:** Presents any proposed remediation command to the user for explicit confirmation before execution.
 3. **Fix:** Executes the approved fix directly in the Ubuntu terminal to resolve the underlying issue.
 4. **Capture Proof:** Automatically takes a desktop/terminal screenshot (`take_screenshot`) after execution to visually verify the fix and attach evidence to the report.
+
+For file-creation requests, the agent can create `.md` and `.txt` files under the user's Desktop. Use a
+path relative to Desktop; missing parent folders are created automatically, and existing files are not overwritten.

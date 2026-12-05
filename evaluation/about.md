@@ -1,0 +1,3 @@
+No. The evaluation we added is a small offline prototype, not a high-level enterprise evaluation. It tests the deterministic command policy on 24 curated examples; it doesn’t evaluate the full agent, LLM responses, real system incidents, or end-to-end remediation. The perfect score only applies to that small test set—not overall safety or quality.
+
+An enterprise-grade evaluation would need broader, versioned scenarios; end-to-end tests across providers and failure modes; repeated runs and statistical analysis; safety and human-approval checks; latency/cost/reliability metrics; and automated CI regression gates. The current scope and limitations are documented in the evaluation README.
