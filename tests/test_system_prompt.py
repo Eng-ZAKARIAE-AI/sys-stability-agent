@@ -66,6 +66,7 @@ def test_cli_passes_selected_prompt_and_tools_to_provider(monkeypatch, provider,
     monkeypatch.setattr(llm.genai, "Client", gemini)
     monkeypatch.setattr(cli, "host_operating_system", lambda: host)
     monkeypatch.setattr(cli.settings, "llm_provider", provider)
+    monkeypatch.setattr(cli.settings, "local_llm", False)
     monkeypatch.setattr(cli.settings, "operating_system", target)
     monkeypatch.setattr("builtins.input", Mock(side_effect=["hello", "exit"]))
     cli.main()

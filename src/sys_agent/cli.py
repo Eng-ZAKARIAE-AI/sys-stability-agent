@@ -55,6 +55,8 @@ def main() -> None:
 
     chat = create_agent_session(
         provider=settings.llm_provider,
+        local_base_url=settings.local_base_url,
+        local_model_name=settings.llm_model_name,
         system_instruction=get_system_instruction(target, local_tools=bool(tools)),
         tools=tools,
         openrouter_api_key=settings.openrouter_api_key,

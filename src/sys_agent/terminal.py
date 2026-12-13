@@ -78,10 +78,18 @@ class AgentConsole:
         self.target = config.operating_system
         self.host = host
         self.runtime = runtime
-        gemini = config.llm_provider.strip().lower() == "gemini"
-        self.provider = "Gemini" if gemini else "OpenRouter"
-        self.model = _clean(config.gemini_model if gemini else config.openrouter_model)
-        self._api_key = config.gemini_api_key if gemini else config.openrouter_api_key
+        if config.local_llm:
+            self.provider = f"Local  /  127.0.0.1:{config.llm_port}"
+            self.model = _clean(config.llm_model_name)
+            self._api_key = ""
+        elif config.llm_provider.strip().lower() == "gemini":
+            self.provider = "Gemini"
+            self.model = _clean(config.gemini_model)
+            self._api_key = config.gemini_api_key
+        else:
+            self.provider = "OpenRouter"
+            self.model = _clean(config.openrouter_model)
+            self._api_key = config.openrouter_api_key
         self.last_reply = ""
         self.turn = 0
         self.started = time.monotonic()

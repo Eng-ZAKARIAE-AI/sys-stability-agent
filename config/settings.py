@@ -1,7 +1,7 @@
 import platform
 from typing import Literal
 
-from pydantic import Field, field_validator
+from pydantic import AliasChoices, Field, field_validator, model_validator
 from pydantic_settings import (
     BaseSettings,
     EnvSettingsSource,
@@ -24,12 +24,21 @@ def host_operating_system() -> OperatingSystem:
 
 
 class Settings(BaseSettings):
-    model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore")
+    model_config = SettingsConfigDict(
+        env_file=".env", env_file_encoding="utf-8", extra="ignore", hide_input_in_errors=True
+    )
 
     operating_system: OperatingSystem = Field(
         default_factory=host_operating_system, validation_alias="OS"
     )
     llm_provider: str = Field(default="openrouter")
+    local_llm: bool = Field(default=False, validation_alias=AliasChoices("local_llm", "local-LLM"))
+    llm_model_name: str = Field(
+        default="", validation_alias=AliasChoices("llm_model_name", "LLM-model-name")
+    )
+    llm_port: int | None = Field(
+        default=None, ge=1, le=65535, validation_alias=AliasChoices("llm_port", "LLM-port")
+    )
 
     openrouter_api_key: str = Field(default="")
     openrouter_model: str = Field(default="openai/gpt-4o-mini")
@@ -42,6 +51,33 @@ class Settings(BaseSettings):
     cpu_anomaly_threshold: float = Field(default=75.0)
     log_level: str = Field(default="INFO")
     audit_log_path: str = Field(default="logs/interventions.jsonl")
+
+    @field_validator("local_llm", mode="before")
+    @classmethod
+    def parse_local_switch(cls, value: object) -> object:
+        if isinstance(value, str):
+            switch = value.strip().lower()
+            if switch in {"enable", "enabled"}:
+                return True
+            if switch in {"disable", "disabled", "desable"}:
+                return False
+        return value
+
+    @field_validator("llm_port", mode="before")
+    @classmethod
+    def parse_optional_port(cls, value: object) -> object:
+        return None if isinstance(value, str) and not value.strip() else value
+
+    @model_validator(mode="after")
+    def validate_local_model(self) -> "Settings":
+        self.llm_model_name = self.llm_model_name.strip()
+        if self.local_llm and (not self.llm_model_name or self.llm_port is None):
+            raise ValueError("local-LLM=enable requires LLM-model-name and LLM-port (1-65535).")
+        return self
+
+    @property
+    def local_base_url(self) -> str | None:
+        return f"http://127.0.0.1:{self.llm_port}/v1" if self.local_llm else None
 
     @field_validator("operating_system", mode="before")
     @classmethod

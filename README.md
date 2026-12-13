@@ -24,9 +24,25 @@ if (!(Test-Path .env)) { Copy-Item .env.exmple .env }
 
 To use Gemini instead, set `LLM_PROVIDER=gemini` and `GEMINI_API_KEY` in `.env`.
 
+## Run with a local LLM
+
+Local mode is off by default. Start an OpenAI-compatible server on the same machine as the agent. Load a model that supports chat completions and tool calling. For example, if your server exposes `qwen3:8b` on port `11434`, edit these three lines in `.env` and restart the agent.
+
+```dotenv
+local-LLM=enable
+LLM-model-name="qwen3:8b"
+LLM-port="11434"
+```
+
+Use the exact model ID and port reported by your server. The agent sends requests to `http://127.0.0.1:<port>/v1/chat/completions`. Local mode takes precedence over `LLM_PROVIDER`, needs no cloud API key and never retries against a cloud provider. The server must accept requests without a private API key. In Docker, the loopback address belongs to the agent container.
+
+For a demo, type `/status` to show the configured endpoint and model. Then ask “Check CPU and memory and summarize the readings without making changes.” The first model request tests connectivity. The dashboard alone only shows configuration.
+
+Set `local-LLM=disable` and restart to return to the selected cloud provider. The model name and port may be blank when disabled. Shell environments can use `LOCAL_LLM`, `LLM_MODEL_NAME` and `LLM_PORT` instead of the hyphenated keys.
+
 ## Choose the operating system
 
-Set **one** `OS` value in the project's `.env` and restart the agent. The startup message shows the selected OS. Both Gemini and OpenRouter use the corresponding system prompt.
+Set **one** `OS` value in the project's `.env` and restart the agent. The startup message shows the selected OS. The local model, Gemini and OpenRouter all receive the corresponding system prompt.
 
 | Setting | Command shell | Service or process logs |
 | --- | --- | --- |

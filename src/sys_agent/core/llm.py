@@ -4,7 +4,7 @@ from typing import Any
 
 from google import genai
 from google.genai import types
-from openai import OpenAI
+from openai import DefaultHttpxClient, OpenAI
 
 OPENROUTER_BASE_URL = "https://openrouter.ai/api/v1"
 
@@ -67,27 +67,17 @@ def _tool_schemas() -> list[dict[str, Any]]:
     ]
 
 
-class OpenRouterSession:
+class OpenAICompatibleSession:
+    """Shared conversation and tool loop for OpenRouter and local chat servers."""
+
     def __init__(
         self,
-        api_key: str,
+        client: OpenAI,
         model: str,
         system_instruction: str,
         tool_map: dict[str, Callable[..., Any]],
-        site_url: str = "",
-        app_name: str = "sys-stability-agent",
     ) -> None:
-        headers: dict[str, str] = {}
-        if site_url:
-            headers["HTTP-Referer"] = site_url
-        if app_name:
-            headers["X-OpenRouter-Title"] = app_name
-
-        self.client = OpenAI(
-            api_key=api_key,
-            base_url=OPENROUTER_BASE_URL,
-            default_headers=headers or None,
-        )
+        self.client = client
         self.model = model
         self.tool_map = tool_map
         self.tools = [
@@ -160,6 +150,30 @@ class OpenRouterSession:
                 )
 
 
+class OpenRouterSession(OpenAICompatibleSession):
+    def __init__(
+        self,
+        api_key: str,
+        model: str,
+        system_instruction: str,
+        tool_map: dict[str, Callable[..., Any]],
+        site_url: str = "",
+        app_name: str = "sys-stability-agent",
+    ) -> None:
+        headers: dict[str, str] = {}
+        if site_url:
+            headers["HTTP-Referer"] = site_url
+        if app_name:
+            headers["X-OpenRouter-Title"] = app_name
+
+        client = OpenAI(
+            api_key=api_key,
+            base_url=OPENROUTER_BASE_URL,
+            default_headers=headers or None,
+        )
+        super().__init__(client, model, system_instruction, tool_map)
+
+
 class GeminiSession:
     def __init__(
         self,
@@ -193,7 +207,21 @@ def create_agent_session(
     gemini_model: str,
     site_url: str = "",
     app_name: str = "sys-stability-agent",
-) -> OpenRouterSession | GeminiSession:
+    local_base_url: str | None = None,
+    local_model_name: str = "",
+) -> OpenAICompatibleSession | GeminiSession:
+    if local_base_url is not None:
+        # Use a placeholder for the SDK and keep requests on the configured loopback server.
+        client = OpenAI(
+            api_key="local",
+            base_url=local_base_url,
+            http_client=DefaultHttpxClient(trust_env=False, follow_redirects=False),
+            timeout=120.0,
+            max_retries=0,
+        )
+        return OpenAICompatibleSession(
+            client, local_model_name, system_instruction, {fn.__name__: fn for fn in tools}
+        )
     normalized = provider.strip().lower()
     if normalized == "openrouter":
         tool_map = {fn.__name__: fn for fn in tools}
