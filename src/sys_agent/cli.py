@@ -7,6 +7,7 @@ from sys_agent.core.llm import create_agent_session
 from sys_agent.core.policy import InterventionState
 from sys_agent.core.telemetry import get_logger
 from sys_agent.prompts.system_prompt import get_system_instruction
+from sys_agent.terminal import AgentConsole
 from sys_agent.tools.diagnostics import check_system_metrics, inspect_process_or_logs
 from sys_agent.tools.intervention import build_intervention_tool
 from sys_agent.tools.screenshot import take_screenshot
@@ -39,7 +40,7 @@ def is_approval_phrase(text: str) -> bool:
 
 
 def main() -> None:
-    logger = get_logger("sys_agent", settings.log_level)
+    get_logger("sys_agent", settings.log_level)
     state = InterventionState()
     target = settings.operating_system
     host = host_operating_system()
@@ -51,8 +52,6 @@ def main() -> None:
             build_intervention_tool(state),
             take_screenshot,
         ]
-    else:
-        logger.warning("Configured OS=%s, local host=%s. Local tools are disabled.", target, host)
 
     chat = create_agent_session(
         provider=settings.llm_provider,
@@ -66,25 +65,25 @@ def main() -> None:
         app_name=settings.openrouter_app_name,
     )
 
-    print(f"System Stability Agent ready (OS={target}). Type 'exit' to quit.\n")
+    ui = AgentConsole(settings, host)
+    ui.welcome()
     while True:
         try:
-            user_input = input("You > ").strip()
-            if not user_input:
-                continue
-            if user_input.lower() in {"exit", "quit"}:
+            user_input = ui.read()
+            if user_input is None:
                 break
 
             if is_approval_phrase(user_input):
                 state.fix_approved = True
 
-            response = chat.send_message(user_input)
-            print(f"\nAgent > {response}\n")
-        except KeyboardInterrupt:
-            print("\nExiting.")
+            with ui.pending(state.fix_approved):
+                response = chat.send_message(user_input)
+            ui.reply(response)
+        except (KeyboardInterrupt, EOFError):
             break
         except Exception as exc:  # noqa: BLE001
-            logger.error("Agent loop error: %s", exc)
+            ui.error(str(exc))
+    ui.close()
 
 
 if __name__ == "__main__":

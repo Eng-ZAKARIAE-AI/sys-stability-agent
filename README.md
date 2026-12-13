@@ -39,6 +39,20 @@ Values are case-insensitive. Windows' built-in `OS=Windows_NT` leaves your `.env
 
 Tools run on the machine or container hosting the Python process. If the configured OS differs from that host, the agent offers guidance only and disables local tools. Use `OS=auto` inside a Linux container to target the container.
 
+## Terminal dashboard
+
+Start `sys-agent` in a terminal for a session summary, local CPU and RAM meters, uptime, and formatted replies. The meters show a snapshot when the dashboard opens. Use `/status` to refresh it. Guidance-only sessions skip local measurements. Redirected output stays plain text.
+
+| Local command | Action |
+| --- | --- |
+| `/status` | Refresh the session details and local readings |
+| `/raw` | Print the last response without Markdown formatting |
+| `/clear` | Redraw the dashboard while keeping conversation history |
+| `/help` | List shortcuts |
+| `/exit` | End the session. `exit` and `quit` also work |
+
+These shortcuts run locally without a model request. Review the exact command before approving any fix.
+
 ## System Dependencies
 
 Windows and macOS use Pillow for desktop capture. The project installer includes it on those platforms. Capture requires a graphical session and, on macOS, screen recording permission. Log access depends on local permissions.
