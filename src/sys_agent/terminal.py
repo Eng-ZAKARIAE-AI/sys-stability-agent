@@ -22,6 +22,8 @@ AMBER = "#ffca75"
 CORAL = "#ff768e"
 MUTED = "#90a5bf"
 LINE = "#425771"
+DEVELOPER = "ZakariaELhaddouchi"
+PORTFOLIO_URL = "https://zakariae-elhaddouchi.wuaze.com/"
 THEME = Theme(
     {
         "markdown.strong": f"bold {MINT}",
@@ -121,6 +123,12 @@ class AgentConsole:
                         ("   " + left, color), (" " + slash + " ", VIOLET), (right, "#dbeafe")
                     )
                 )
+        if self.interactive and self.console.color_system and not self.console.legacy_windows:
+            credit = Text("   Developed by ", MUTED)
+            credit.append(DEVELOPER, f"underline {VIOLET} link {PORTFOLIO_URL}")
+            self.console.print(credit)
+        else:
+            self.console.print(Text(f"Developed by {DEVELOPER}  {PORTFOLIO_URL}"), soft_wrap=True)
         self.status()
         if self.interactive:
             hints = Text("  ")

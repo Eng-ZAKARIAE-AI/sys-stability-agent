@@ -32,6 +32,22 @@ def make_ui(monkeypatch, *, width=80, host="windows", interactive=True):
     return AgentConsole(config, host, console=console)
 
 
+@pytest.mark.parametrize("interactive", [True, False])
+def test_portfolio_credit(monkeypatch, interactive):
+    ui = make_ui(monkeypatch, host="linux", interactive=interactive)
+    ui.welcome()
+    output = ui.console.export_text()
+    assert "Developed by ZakariaELhaddouchi" in output
+    url = "https://zakariae-elhaddouchi.wuaze.com/"
+    if interactive:
+        rendered = ui.console.file.getvalue()
+        assert "\x1b]8;" in rendered
+        assert url in rendered
+        assert url not in output
+    else:
+        assert url in output
+
+
 @pytest.mark.parametrize("width", [40, 80, 120])
 def test_dashboard_fits_and_shows_local_data(monkeypatch, width):
     ui = make_ui(monkeypatch, width=width)
