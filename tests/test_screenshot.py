@@ -2,16 +2,37 @@
 
 import base64
 import re
-import shutil
+import subprocess
 import sys
+from contextlib import nullcontext
 from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import Mock
 
 import pytest
 
 # Add src to path
 sys.path.insert(0, str(Path(__file__).parent.parent / "src"))
 
+from sys_agent.tools import screenshot
 from sys_agent.tools.screenshot import take_screenshot
+
+PNG = b"\x89PNG\r\n\x1a\nsynthetic"
+
+
+@pytest.fixture(autouse=True)
+def fake_desktop(monkeypatch, tmp_path):
+    """Keep tests independent of the real desktop and its permissions."""
+    monkeypatch.setattr(screenshot.settings, "operating_system", "linux")
+    monkeypatch.setattr(screenshot.tempfile, "gettempdir", lambda: str(tmp_path))
+    monkeypatch.setattr(screenshot.shutil, "which", lambda name: name == "gnome-screenshot")
+
+    def capture(cmd, **kwargs):
+        assert cmd[:2] == ["gnome-screenshot", "-f"]
+        Path(cmd[-1]).write_bytes(PNG)
+        return subprocess.CompletedProcess(cmd, 0)
+
+    monkeypatch.setattr(screenshot.subprocess, "run", capture)
 
 
 def test_take_screenshot_returns_dict():
@@ -23,14 +44,12 @@ def test_take_screenshot_returns_dict():
     assert "error" in result
 
 
-def test_take_screenshot_filepath_format():
+def test_take_screenshot_filepath_format(tmp_path):
     """Test that filepath follows expected naming pattern when successful."""
     result = take_screenshot()
-    if not result["error"]:
-        assert result["filepath"].startswith("/tmp/agent_screenshots/screen_")
-        assert result["filepath"].endswith(".png")
-        # Verify timestamp format YYYYMMDD_HHMMSS
-        assert re.search(r"screen_\d{8}_\d{6}\.png$", result["filepath"])
+    assert not result["error"]
+    assert Path(result["filepath"]).parent == tmp_path / "agent_screenshots"
+    assert re.search(r"screen_\d{8}_\d{6}\.png$", result["filepath"])
 
 
 def test_take_screenshot_base64_valid():
@@ -56,33 +75,31 @@ def test_take_screenshot_file_exists():
         assert path.stat().st_size > 0, "Screenshot file is empty"
 
 
-def test_take_screenshot_directory_created():
+def test_take_screenshot_directory_created(tmp_path):
     """Test that the screenshot directory is created."""
     take_screenshot()
-    screenshot_dir = Path("/tmp/agent_screenshots")
+    screenshot_dir = tmp_path / "agent_screenshots"
     assert screenshot_dir.exists(), "Screenshot directory was not created"
     assert screenshot_dir.is_dir(), "Screenshot path is not a directory"
 
 
-def test_has_screenshot_tool_available():
-    """Check if at least one screenshot tool is available on the system."""
-    tools = ["gnome-screenshot", "grim", "scrot", "import"]
-    available = [t for t in tools if shutil.which(t)]
-    if not available:
-        pytest.skip("No screenshot tools installed (gnome-screenshot, grim, scrot, or import)")
-
-
-def test_screenshot_in_headless_environment():
-    """Test behavior in headless environments (should return error gracefully)."""
-    # In a headless environment (no display), the tool should return an error
-    # rather than crashing
+@pytest.mark.parametrize("system", ["windows", "macos"])
+def test_native_capture(monkeypatch, system):
+    monkeypatch.setattr(screenshot.settings, "operating_system", system)
+    image = SimpleNamespace(save=lambda path, fmt: path.write_bytes(PNG))
+    grab = Mock(return_value=nullcontext(image))
+    monkeypatch.setitem(sys.modules, "PIL", SimpleNamespace(ImageGrab=SimpleNamespace(grab=grab)))
     result = take_screenshot()
-    # Either succeeds (if display available) or returns error gracefully
-    assert isinstance(result["error"], str)
-    # If there's an error, it should be a meaningful message
-    if result["error"]:
-        assert len(result["error"]) > 0
-        assert "failed" in result["error"].lower() or "available" in result["error"].lower()
+    grab.assert_called_once_with()
+    assert not result["error"]
+    assert base64.b64decode(result["image_base64"]) == PNG
+
+
+def test_screenshot_in_headless_environment(monkeypatch):
+    """Test behavior in headless environments (should return error gracefully)."""
+    monkeypatch.setattr(screenshot.shutil, "which", lambda _: None)
+    result = take_screenshot()
+    assert "No screenshot tool available" in result["error"]
 
 
 if __name__ == "__main__":

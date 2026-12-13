@@ -1,10 +1,12 @@
 import re
+from collections.abc import Callable
+from typing import Any
 
-from config.settings import settings
+from config.settings import host_operating_system, settings
 from sys_agent.core.llm import create_agent_session
 from sys_agent.core.policy import InterventionState
 from sys_agent.core.telemetry import get_logger
-from sys_agent.prompts.system_prompt import SYSTEM_INSTRUCTION
+from sys_agent.prompts.system_prompt import get_system_instruction
 from sys_agent.tools.diagnostics import check_system_metrics, inspect_process_or_logs
 from sys_agent.tools.intervention import build_intervention_tool
 from sys_agent.tools.screenshot import take_screenshot
@@ -38,13 +40,24 @@ def is_approval_phrase(text: str) -> bool:
 
 def main() -> None:
     logger = get_logger("sys_agent", settings.log_level)
-    state = InterventionState(fix_approved=False)
-    execute_intervention = build_intervention_tool(state)
+    state = InterventionState()
+    target = settings.operating_system
+    host = host_operating_system()
+    tools: list[Callable[..., Any]] = []
+    if target == host:
+        tools = [
+            check_system_metrics,
+            inspect_process_or_logs,
+            build_intervention_tool(state),
+            take_screenshot,
+        ]
+    else:
+        logger.warning("Configured OS=%s, local host=%s. Local tools are disabled.", target, host)
 
     chat = create_agent_session(
         provider=settings.llm_provider,
-        system_instruction=SYSTEM_INSTRUCTION,
-        tools=[check_system_metrics, inspect_process_or_logs, execute_intervention, take_screenshot],
+        system_instruction=get_system_instruction(target, local_tools=bool(tools)),
+        tools=tools,
         openrouter_api_key=settings.openrouter_api_key,
         openrouter_model=settings.openrouter_model,
         gemini_api_key=settings.gemini_api_key,
@@ -53,7 +66,7 @@ def main() -> None:
         app_name=settings.openrouter_app_name,
     )
 
-    print("System Stability Agent ready. Type 'exit' to quit.\n")
+    print(f"System Stability Agent ready (OS={target}). Type 'exit' to quit.\n")
     while True:
         try:
             user_input = input("You > ").strip()

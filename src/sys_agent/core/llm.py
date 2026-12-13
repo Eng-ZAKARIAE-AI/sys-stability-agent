@@ -24,12 +24,15 @@ def _tool_schemas() -> list[dict[str, Any]]:
             "type": "function",
             "function": {
                 "name": "inspect_process_or_logs",
-                "description": "Inspect a process by PID or fetch recent systemd journal entries for a service.",
+                "description": "Inspect a local process by PID or read recent service logs.",
                 "parameters": {
                     "type": "object",
                     "properties": {
                         "pid": {"type": "integer", "description": "Target process ID (> 0 to inspect)."},
-                        "service_name": {"type": "string", "description": "Systemd unit name (e.g. nginx.service)."},
+                        "service_name": {
+                            "type": "string",
+                            "description": "Linux unit, Windows service name, or macOS process name.",
+                        },
                     },
                     "required": [],
                 },
@@ -43,7 +46,10 @@ def _tool_schemas() -> list[dict[str, Any]]:
                 "parameters": {
                     "type": "object",
                     "properties": {
-                        "shell_command": {"type": "string", "description": "Linux remediation shell command."},
+                        "shell_command": {
+                            "type": "string",
+                            "description": "Approved command for the local operating system's shell.",
+                        },
                         "reason": {"type": "string", "description": "Why this remediation is needed."},
                     },
                     "required": ["shell_command", "reason"],
@@ -54,7 +60,7 @@ def _tool_schemas() -> list[dict[str, Any]]:
             "type": "function",
             "function": {
                 "name": "take_screenshot",
-                "description": "Capture a screenshot of the Ubuntu desktop and return file path + base64 encoded PNG image.",
+                "description": "Capture the local desktop and return the file path and base64 PNG.",
                 "parameters": {"type": "object", "properties": {}, "required": []},
             },
         },
@@ -84,7 +90,9 @@ class OpenRouterSession:
         )
         self.model = model
         self.tool_map = tool_map
-        self.tools = _tool_schemas()
+        self.tools = [
+            schema for schema in _tool_schemas() if schema["function"]["name"] in tool_map
+        ]
         self.messages: list[dict[str, Any]] = [
             {"role": "system", "content": system_instruction}
         ]
@@ -96,7 +104,7 @@ class OpenRouterSession:
             response = self.client.chat.completions.create(
                 model=self.model,
                 messages=self.messages,  # type: ignore[arg-type]
-                tools=self.tools,  # type: ignore[arg-type]
+                tools=self.tools or None,  # type: ignore[arg-type]
                 temperature=0.1,
             )
             msg = response.choices[0].message
@@ -165,7 +173,7 @@ class GeminiSession:
             model=model,
             config=types.GenerateContentConfig(
                 system_instruction=system_instruction,
-tools=tools,  # type: ignore[arg-type]
+                tools=tools or None,  # type: ignore[arg-type]
                 temperature=0.1,
             ),
         )
