@@ -7,7 +7,7 @@ setup:
 	python3 -m venv $(VENV)
 	$(BIN)/pip install --upgrade pip
 	$(BIN)/pip install -e ".[dev]"
-	if [ ! -f .env ]; then cp .env.example .env; fi
+	if [ ! -f .env ]; then cp .env.exmple .env; fi
 	mkdir -p logs
 
 run:

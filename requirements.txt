@@ -4,6 +4,7 @@ openai>=1.0.0
 
 # System Telemetry & Process Inspection
 psutil>=5.9.0
+Pillow>=10.0.0; sys_platform == "win32" or sys_platform == "darwin"
 
 # Configuration & Validation
 pydantic>=2.7.0
